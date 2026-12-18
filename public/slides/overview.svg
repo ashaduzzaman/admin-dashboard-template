@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#006877" />
+      <stop offset="1" stop-color="#0e1416" />
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg)" />
+  <circle cx="420" cy="80" r="150" fill="#8aebff" opacity="0.08" />
+  <circle cx="40" cy="560" r="180" fill="#8aebff" opacity="0.06" />
+
+  <g fill="#ffffff" fill-opacity="0.1">
+    <rect x="56" y="110" width="176" height="96" rx="14" />
+    <rect x="248" y="110" width="176" height="96" rx="14" />
+    <rect x="56" y="222" width="368" height="190" rx="14" />
+    <rect x="56" y="428" width="368" height="72" rx="14" />
+  </g>
+  <g fill="#c3eef7">
+    <rect x="76" y="132" width="72" height="8" rx="4" opacity="0.7" />
+    <rect x="76" y="156" width="104" height="26" rx="6" />
+    <rect x="268" y="132" width="88" height="8" rx="4" opacity="0.7" />
+    <rect x="268" y="156" width="72" height="26" rx="6" />
+  </g>
+  <path d="M76 380 L120 352 L164 366 L208 316 L252 334 L296 292 L340 306 L404 258 V392 H76 Z" fill="url(#area)" />
+  <path d="M76 380 L120 352 L164 366 L208 316 L252 334 L296 292 L340 306 L404 258" fill="none" stroke="#8aebff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="404" cy="258" r="7" fill="#ffffff" />
+  <circle cx="92" cy="464" r="16" fill="#7ddc9f" />
+  <path d="M85 464l5 5 9-10" fill="none" stroke="#00311a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="124" y="452" width="180" height="9" rx="4.5" fill="#ffffff" opacity="0.85" />
+  <rect x="124" y="470" width="116" height="8" rx="4" fill="#ffffff" opacity="0.4" />
+</svg>
