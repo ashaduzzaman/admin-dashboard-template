@@ -20,6 +20,8 @@ interface FormDialogProps {
   description?: string;
   submitLabel: string;
   onSubmit: () => void;
+  /** A button kept apart from Cancel and submit, such as "Remove". */
+  extraAction?: ReactNode;
   /** Form fields. */
   children: ReactNode;
 }
@@ -32,6 +34,7 @@ export function FormDialog({
   description,
   submitLabel,
   onSubmit,
+  extraAction,
   children,
 }: FormDialogProps) {
   function submit(event: FormEvent) {
@@ -49,6 +52,9 @@ export function FormDialog({
           </DialogHeader>
           <FieldGroup>{children}</FieldGroup>
           <DialogFooter>
+            {extraAction && (
+              <div className="flex flex-col sm:mr-auto sm:flex-row">{extraAction}</div>
+            )}
             <DialogClose render={<Button type="button" variant="outline" />}>Cancel</DialogClose>
             <Button type="submit">{submitLabel}</Button>
           </DialogFooter>

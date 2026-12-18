@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   cellKey,
   type MatrixCells,
@@ -12,8 +13,8 @@ import {
 import { ColumnResizer } from "./column-resizer";
 import { CellStatusChip } from "./status-chip";
 
-const FIRST_COLUMN = 220;
-const PERSON_COLUMN = 150;
+// Default widths; narrower on a phone so that more than one person fits.
+const COLUMNS = { wide: { first: 220, person: 150 }, phone: { first: 140, person: 112 } };
 
 interface MatrixTableProps {
   people: MatrixPerson[];
@@ -36,6 +37,7 @@ export function MatrixTable({
 }: MatrixTableProps) {
   // Dragged widths live in memory only, so a reload restores the defaults.
   const [widths, setWidths] = useState<Record<string, number>>({});
+  const defaults = COLUMNS[useIsMobile() ? "phone" : "wide"];
 
   const width = (key: string, fallback: number) => widths[key] ?? fallback;
   const setWidth = (key: string, next: number | null) =>
@@ -46,8 +48,8 @@ export function MatrixTable({
       return updated;
     });
 
-  const first = width("requirement", FIRST_COLUMN);
-  const total = first + people.reduce((sum, p) => sum + width(p.id, PERSON_COLUMN), 0);
+  const first = width("requirement", defaults.first);
+  const total = first + people.reduce((sum, p) => sum + width(p.id, defaults.person), 0);
 
   return (
     <div className="max-h-[70vh] overflow-auto rounded-xl border bg-card">
@@ -59,14 +61,14 @@ export function MatrixTable({
         <colgroup>
           <col style={{ width: first }} />
           {people.map((person) => (
-            <col key={person.id} style={{ width: width(person.id, PERSON_COLUMN) }} />
+            <col key={person.id} style={{ width: width(person.id, defaults.person) }} />
           ))}
         </colgroup>
         <thead>
           <tr>
             <th
               scope="col"
-              className="sticky top-0 left-0 z-30 border-r border-b bg-card px-4 py-3 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+              className="sticky top-0 left-0 z-30 border-r border-b bg-card px-2 py-3 text-left text-xs font-semibold tracking-wide text-muted-foreground uppercase md:px-4"
             >
               <span className="block truncate">Requirement</span>
               <ColumnResizer
@@ -80,7 +82,7 @@ export function MatrixTable({
               <th
                 key={person.id}
                 scope="col"
-                className="sticky top-0 z-20 border-r border-b bg-card px-4 py-3 text-center last:border-r-0"
+                className="sticky top-0 z-20 border-r border-b bg-card px-2 py-3 text-center last:border-r-0 md:px-4"
               >
                 <p title={person.name} className="truncate font-semibold">
                   {person.name}
@@ -89,7 +91,7 @@ export function MatrixTable({
                   {person.code}
                 </p>
                 <ColumnResizer
-                  width={width(person.id, PERSON_COLUMN)}
+                  width={width(person.id, defaults.person)}
                   label={`Resize the column of ${person.name}`}
                   onChange={(next) => setWidth(person.id, next)}
                   onReset={() => setWidth(person.id, null)}
@@ -103,7 +105,7 @@ export function MatrixTable({
             <tr key={requirement.id}>
               <th
                 scope="row"
-                className="sticky left-0 z-10 border-r border-b bg-card px-4 py-3 text-left font-semibold"
+                className="sticky left-0 z-10 border-r border-b bg-card px-2 py-3 text-left font-semibold md:px-4"
               >
                 <span title={requirement.name} className="block truncate">
                   {requirement.name}
