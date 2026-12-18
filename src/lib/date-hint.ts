@@ -34,7 +34,9 @@ export function dateFormatHint(language: string | undefined): string {
       // Separators only, without the invisible direction marks some languages add.
       else if (part.type === "literal") hint += part.value.replace(/[‎‏؜]/g, "");
     }
-    return hint.includes("mm") && hint.includes("dd") && hint.includes("yyyy") ? hint : DEFAULT_DATE_HINT;
+    return hint.includes("mm") && hint.includes("dd") && hint.includes("yyyy")
+      ? hint
+      : DEFAULT_DATE_HINT;
   } catch {
     // An unknown language tag throws a RangeError.
     return DEFAULT_DATE_HINT;
@@ -61,7 +63,8 @@ export function installDateHint(doc: Document): boolean {
 
   const holder = doc.createElement("div");
   holder.setAttribute("aria-hidden", "true");
-  holder.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;";
+  holder.style.cssText =
+    "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;";
 
   // Inline styles beat the app's own rule that gives date inputs width: 100%, so
   // each box is as wide as its content.
@@ -70,7 +73,8 @@ export function installDateHint(doc: Document): boolean {
     input.type = "date";
     input.tabIndex = -1;
     input.value = value;
-    input.style.cssText = "display:inline-block;width:auto;min-width:0;max-width:none;margin:0;padding:0;border:0;";
+    input.style.cssText =
+      "display:inline-block;width:auto;min-width:0;max-width:none;margin:0;padding:0;border:0;";
     return input;
   };
   const empty = probe("");
@@ -82,7 +86,10 @@ export function installDateHint(doc: Document): boolean {
 
   if (needed) {
     root.setAttribute("data-date-hint", "");
-    root.style.setProperty("--date-hint", JSON.stringify(dateFormatHint(root.lang || navigator.language)));
+    root.style.setProperty(
+      "--date-hint",
+      JSON.stringify(dateFormatHint(root.lang || navigator.language)),
+    );
   }
   return needed;
 }
