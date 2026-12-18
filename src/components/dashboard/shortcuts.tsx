@@ -10,30 +10,35 @@ export interface Shortcut {
   primary?: boolean;
 }
 
-/** Large tiles for the everyday actions, grouped under a small heading. */
+/** A card of compact buttons for the everyday actions. */
 export function ShortcutGroup({ title, shortcuts }: { title: string; shortcuts: Shortcut[] }) {
   return (
-    <section aria-label={title} className="flex min-w-0 flex-col gap-2">
-      <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+    <section
+      aria-label={title}
+      className="flex min-w-0 grow flex-col gap-2 rounded-xl border bg-card px-3 pt-2.5 pb-3"
+    >
+      <h2 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
         {title}
       </h2>
-      <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      {/* Two columns on a phone, one wrapping line from sm up. */}
+      <ul className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
         {shortcuts.map(({ label, href, icon: Icon, primary }) => (
           <li key={label} className="min-w-0">
             <Link
               href={href}
               className={cn(
-                "flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-all",
+                // Compact with a mouse; a min-h class beats the global touch rule, so repeat it here.
+                "flex h-full min-h-9 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs leading-tight font-medium transition-[filter,border-color,background-color] pointer-coarse:min-h-11",
                 primary
-                  ? "border-transparent bg-primary text-primary-foreground hover:brightness-110"
-                  : "bg-card hover:border-primary-text",
+                  ? "border-primary bg-primary font-semibold text-primary-foreground hover:brightness-110"
+                  : "bg-muted/50 hover:border-primary-text/60 hover:bg-primary/10",
               )}
             >
               <Icon
-                className={cn("size-4.5 shrink-0", !primary && "text-primary-text")}
+                className={cn("size-4 shrink-0", !primary && "text-primary-text")}
                 aria-hidden="true"
               />
-              <span className="min-w-0 truncate">{label}</span>
+              <span>{label}</span>
             </Link>
           </li>
         ))}

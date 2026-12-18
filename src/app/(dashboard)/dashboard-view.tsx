@@ -59,7 +59,7 @@ export function DashboardView() {
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-x-8 gap-y-4">
+      <div className="flex flex-wrap gap-3">
         {shortcutGroups.map((group) => (
           <ShortcutGroup key={group.title} {...group} />
         ))}
