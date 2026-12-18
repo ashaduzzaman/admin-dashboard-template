@@ -69,7 +69,11 @@ export function CertificateDialog({
     >
       <FieldSet>
         <FieldLegend variant="label">Valid until</FieldLegend>
-        <RadioGroup value={kind} onValueChange={(value) => setKind(value as Certificate["kind"])}>
+        <RadioGroup
+          aria-label="Valid until"
+          value={kind}
+          onValueChange={(value) => setKind(value as Certificate["kind"])}
+        >
           {KINDS.map((entry) => (
             <Field key={entry.value} orientation="horizontal">
               <RadioGroupItem id={`kind-${entry.value}`} value={entry.value} />
