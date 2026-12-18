@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# build output
+/.next/
+/out/
+/build
+
+# generated
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+/coverage
+
+# environment and secrets
+.env*
+!.env.example
+*.pem
+
+# logs
+npm-debug.log*
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
