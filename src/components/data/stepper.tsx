@@ -44,7 +44,7 @@ export function Stepper({ steps, current, className }: StepperProps) {
             {index < steps.length - 1 && (
               <span
                 aria-hidden="true"
-                className={cn("mx-2 mt-3.5 h-0.5 min-w-6 flex-1", done ? "bg-success" : "bg-muted")}
+                className={cn("mx-1 mt-3.5 h-0.5 min-w-2 flex-1", done ? "bg-success" : "bg-muted")}
               />
             )}
           </li>
