@@ -120,14 +120,21 @@ function checkTheme(themeName, vars) {
     results.push({ theme: themeName, label, ratio, min, pass: ratio >= min });
   };
 
-  for (const bg of SURFACES) for (const fg of TEXT) run(`${fg} on ${bg}`, get(fg), get(bg), TEXT_MIN);
-  for (const fg of ["foreground", "primary-text"]) run(`${fg} on topbar-button`, get(fg), get("topbar-button"), TEXT_MIN);
+  for (const bg of SURFACES)
+    for (const fg of TEXT) run(`${fg} on ${bg}`, get(fg), get(bg), TEXT_MIN);
+  for (const fg of ["foreground", "primary-text"])
+    run(`${fg} on topbar-button`, get(fg), get("topbar-button"), TEXT_MIN);
   run("toast-foreground on toast", get("toast-foreground"), get("toast"), TEXT_MIN);
   for (const [fg, bg] of ON_FILL) run(`${fg} on ${bg}`, get(fg), get(bg), TEXT_MIN);
   for (const [fg, tint] of TINTS) {
     for (const bg of ["card", "background"]) {
       for (const alpha of [0.1, 0.15]) {
-        run(`${fg} on ${alpha * 100}% ${tint} over ${bg}`, get(fg), mix(get(tint), get(bg), alpha), TEXT_MIN);
+        run(
+          `${fg} on ${alpha * 100}% ${tint} over ${bg}`,
+          get(fg),
+          mix(get(tint), get(bg), alpha),
+          TEXT_MIN,
+        );
       }
     }
   }
@@ -143,14 +150,22 @@ const all = [
   ...checkTheme("dark", dark),
   ...checkTheme("light", light),
   // High Contrast is the base theme with its own overrides on top.
-  ...checkTheme("dark high contrast", { ...dark, ...parseThemeBlock(css, "html\\.dark\\.high-contrast") }),
-  ...checkTheme("light high contrast", { ...light, ...parseThemeBlock(css, "html\\.light\\.high-contrast") }),
+  ...checkTheme("dark high contrast", {
+    ...dark,
+    ...parseThemeBlock(css, "html\\.dark\\.high-contrast"),
+  }),
+  ...checkTheme("light high contrast", {
+    ...light,
+    ...parseThemeBlock(css, "html\\.light\\.high-contrast"),
+  }),
 ];
 
 const failures = all.filter((r) => !r.pass);
 const verbose = process.argv.includes("--all");
 for (const r of verbose ? all : failures) {
-  console.log(`[${r.pass ? "PASS" : "FAIL"}] ${r.theme.padEnd(19)} ${r.label.padEnd(58)} ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`);
+  console.log(
+    `[${r.pass ? "PASS" : "FAIL"}] ${r.theme.padEnd(19)} ${r.label.padEnd(58)} ${r.ratio.toFixed(2)}:1 (min ${r.min}:1)`,
+  );
 }
 console.log(`${all.length - failures.length}/${all.length} pairs passed.`);
 if (failures.length) {

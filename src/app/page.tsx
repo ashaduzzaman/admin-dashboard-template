@@ -4,7 +4,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6">
       <h1 className="text-2xl font-extrabold">{site.name}</h1>
-      <p className="text-muted-foreground text-sm">{site.description}</p>
+      <p className="text-sm text-muted-foreground">{site.description}</p>
     </main>
   );
 }

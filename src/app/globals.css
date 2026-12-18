@@ -417,11 +417,11 @@ html.light.high-contrast {
   }
 
   input:is(
-    [type="date"],
-    [type="datetime-local"],
-    [type="time"],
-    [type="month"]
-  )::-webkit-date-and-time-value {
+      [type="date"],
+      [type="datetime-local"],
+      [type="time"],
+      [type="month"]
+    )::-webkit-date-and-time-value {
     text-align: left;
     min-height: 1.5em;
   }
