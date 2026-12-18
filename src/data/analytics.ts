@@ -1,6 +1,9 @@
 // Invented sales and support figures. A fixed formula, so every load looks the same.
 // The headline numbers are worked out from the daily rows, so they always agree.
-import { daysAgo } from "./demo";
+import { isOverdue, LOW_STOCK, orderStatus } from "@/lib/commerce";
+import { daysAgo, DEMO_TODAY } from "./demo";
+import { orderStore } from "./orders";
+import { productStore } from "./products";
 
 const DAYS = 90;
 const MONTH = 30;
@@ -59,9 +62,12 @@ export const salesByCategory = CATEGORY_SHARES.map(([name, share]) => ({
   value: Math.round((revenue * share) / 50) * 50,
 }));
 
-const PROCESSING = 12;
-const AWAITING_PAYMENT = 6;
-const CANCELLED = 8;
+// What is still open comes from the order list; the rest of the month is delivered.
+const seedCount = (key: string) =>
+  orderStore.initial().filter((order) => orderStatus(order).key === key).length;
+const PROCESSING = seedCount("open");
+const AWAITING_PAYMENT = seedCount("unpaid");
+const CANCELLED = seedCount("cancelled");
 
 export const ordersByStatus = [
   {
@@ -76,9 +82,9 @@ export const ordersByStatus = [
 
 export const headlineStats = {
   openOrders: PROCESSING + AWAITING_PAYMENT,
-  overduePayments: 4,
+  overduePayments: orderStore.initial().filter((order) => isOverdue(order, DEMO_TODAY)).length,
   waitingTickets: 3,
-  lowStock: 6,
+  lowStock: productStore.initial().filter((product) => product.stock < LOW_STOCK).length,
   orders,
   ordersChange: percentChange(orders, ordersIn(lastMonth)),
   revenue,
