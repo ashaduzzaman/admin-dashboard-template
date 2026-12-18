@@ -18,6 +18,9 @@ const buttonVariants = cva(
         "soft-destructive": "bg-destructive/10 text-destructive hover:bg-destructive/15",
         success: "bg-success text-success-foreground hover:brightness-110 active:brightness-95",
         warning: "bg-warning text-warning-foreground hover:brightness-110 active:brightness-95",
+        // The square buttons of the top bar.
+        topbar:
+          "border-topbar-line bg-topbar-button text-foreground hover:border-input high-contrast:hover:border-primary-text",
         link: "font-medium text-primary-text underline-offset-4 hover:underline",
       },
       size: {
