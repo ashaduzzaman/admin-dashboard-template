@@ -1,6 +1,8 @@
-import { PageHeader } from "@/components/data/page-header";
-import { site } from "@/config/site";
+import type { Metadata } from "next";
+import { DashboardView } from "./dashboard-view";
 
-export default function HomePage() {
-  return <PageHeader title={site.name} description={site.description} />;
+export const metadata: Metadata = { title: "Dashboard" };
+
+export default function DashboardPage() {
+  return <DashboardView />;
 }
