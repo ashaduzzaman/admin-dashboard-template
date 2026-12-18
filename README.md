@@ -83,6 +83,8 @@ A starting point for admin panels, built with Next.js, React, Tailwind CSS and [
 
 TypeScript is held at 6.0 on purpose: the Next.js lint preset does not yet accept TypeScript 7.
 
+When you add packages, npm warns that the React, import and accessibility ESLint plugins declare ESLint 9 as their newest. Linting works; the warnings go away once the plugins catch up.
+
 ## Quick start
 
 You need Node.js 22.13 or newer (`.nvmrc` pins the version used in CI).
