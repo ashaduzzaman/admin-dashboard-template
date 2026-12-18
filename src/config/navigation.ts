@@ -23,8 +23,6 @@ export interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
-  /** Shows a count badge. */
-  badge?: number;
 }
 
 export interface NavSection {
@@ -37,7 +35,7 @@ export interface NavSection {
 export const mainNav: NavItem[] = [
   { label: "Dashboard", href: "/", icon: LayoutDashboardIcon },
   { label: "Analytics", href: "/analytics", icon: ChartColumnIcon },
-  { label: "Inbox", href: "/inbox", icon: InboxIcon, badge: 3 },
+  { label: "Inbox", href: "/inbox", icon: InboxIcon },
 ];
 
 /** Collapsible groups. Only one is open at a time: the one holding the current page. */
@@ -55,7 +53,7 @@ export const navSections: NavSection[] = [
     key: "workspace",
     title: "Workspace",
     items: [
-      { label: "Matrix", href: "/matrix", icon: Grid3x3Icon },
+      { label: "Certificates", href: "/matrix", icon: Grid3x3Icon },
       { label: "Documents", href: "/documents", icon: FolderOpenIcon },
       { label: "Checklist", href: "/checklist", icon: ClipboardCheckIcon },
       { label: "Form builder", href: "/builder", icon: SquarePenIcon },
