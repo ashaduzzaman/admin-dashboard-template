@@ -160,7 +160,12 @@ html.dark {
   --topbar: #161d1e;
   --topbar-line: #3c494c;
   --topbar-button: #242b2d;
-  --violet: #c4b5fd; /* charts only */
+  /* Series colours, checked for colour blindness; status colours are never used as series. */
+  --chart-1: #0e9fbd;
+  --chart-2: #8b6cf0;
+  --chart-3: #d9578f;
+  --chart-4: #4f83e8;
+  --chart-5: #a38f1f;
   --toast: #2f3638;
   --toast-foreground: #dde4e5;
   --toast-success: #7ddc9f;
@@ -204,7 +209,11 @@ html.light {
   --topbar: #eef5f7;
   --topbar-line: #bbc9cd;
   --topbar-button: #e3e9eb;
-  --violet: #6d28d9;
+  --chart-1: #00829e;
+  --chart-2: #7443d6;
+  --chart-3: #c2367a;
+  --chart-4: #2f6bd0;
+  --chart-5: #8a7500;
   --toast: #2b3233; /* light-mode toasts stay dark */
   --toast-foreground: #ebf2f4;
   --toast-success: #7ddc9f;
@@ -221,11 +230,6 @@ html {
   --accent-foreground: var(--foreground);
   --border: var(--muted); /* decorative, no contrast floor */
   --ring: var(--primary-text);
-  --chart-1: var(--primary);
-  --chart-2: var(--success);
-  --chart-3: var(--warning);
-  --chart-4: var(--violet);
-  --chart-5: var(--destructive);
   --sidebar: var(--card);
   --sidebar-foreground: var(--muted-foreground);
   --sidebar-primary: var(--primary);
@@ -273,7 +277,6 @@ html.dark.high-contrast {
   --topbar: #000000;
   --topbar-line: #dde4e5;
   --topbar-button: #161d1e;
-  --violet: #d6c8ff;
   --border: var(--input);
   --scrollbar-thumb: var(--foreground);
   --scrollbar-track: var(--background);
@@ -313,7 +316,6 @@ html.light.high-contrast {
   --topbar: #ffffff;
   --topbar-line: #161d1e;
   --topbar-button: #ffffff;
-  --violet: #4c1d95;
   --border: var(--input);
   --scrollbar-thumb: var(--foreground);
   --scrollbar-track: var(--background);
