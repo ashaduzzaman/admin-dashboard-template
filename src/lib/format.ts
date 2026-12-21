@@ -17,6 +17,18 @@ const NUMBER = new Intl.NumberFormat("en-US");
 
 const CURRENCY = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
+const COMPACT_CURRENCY = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+/** 48200 becomes "$48.2K". */
+export function formatCompactCurrency(value: number) {
+  return COMPACT_CURRENCY.format(value);
+}
+
 export function formatDate(value: string) {
   return DATE.format(new Date(value));
 }

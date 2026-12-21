@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { CountUp } from "./count-up";
@@ -33,7 +33,8 @@ export function StatCard({
   change,
   note,
 }: StatCardProps) {
-  const Arrow = change && change.percent < 0 ? ArrowDownIcon : ArrowUpIcon;
+  const flat = change?.percent === 0;
+  const Arrow = flat ? MinusIcon : change && change.percent < 0 ? ArrowDownIcon : ArrowUpIcon;
 
   return (
     <Card size="sm" className="min-w-0 justify-between gap-2 px-4">
@@ -44,7 +45,7 @@ export function StatCard({
         {Icon && <Icon className={cn("size-5 shrink-0", TONES[tone])} aria-hidden="true" />}
       </div>
       <div className="flex flex-col gap-1">
-        <p className={cn("flex items-baseline gap-1 font-mono tabular-nums", TONES[tone])}>
+        <p className={cn("flex items-baseline gap-1 tabular-nums", TONES[tone])}>
           {typeof value === "number" ? (
             <CountUp value={value} className="text-3xl font-bold" />
           ) : (
@@ -56,11 +57,13 @@ export function StatCard({
           <p
             className={cn(
               "flex items-center gap-1 text-xs font-medium",
-              change.good ? "text-success" : "text-destructive",
+              flat ? "text-muted-foreground" : change.good ? "text-success" : "text-destructive",
             )}
           >
             <Arrow className="size-3.5" aria-hidden="true" />
-            {Math.abs(change.percent)}% {change.percent < 0 ? "down" : "up"}
+            {flat
+              ? "No change"
+              : `${Math.abs(change.percent)}% ${change.percent < 0 ? "down" : "up"}`}
           </p>
         )}
         {note && <p className="text-xs text-muted-foreground">{note}</p>}

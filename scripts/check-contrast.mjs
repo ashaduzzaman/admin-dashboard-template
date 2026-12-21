@@ -102,7 +102,7 @@ const UI = [
   ["primary-text", "muted"], // active and selected markers
   ["primary", "card"], // a filled button or selected filter against its card
   ["destructive", "muted"], // error borders and dots
-  ["violet", "card"],
+  ...[1, 2, 3, 4, 5].map((n) => [`chart-${n}`, "card"]),
   ["input", "topbar"], // a top bar button's outline under the pointer
   ["toast-success", "toast"],
   ["toast-error", "toast"],
