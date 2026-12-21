@@ -18,15 +18,23 @@ import {
 import type { AttentionItem } from "@/components/dashboard/attention-panel";
 import type { StatGroup } from "@/components/dashboard/grouped-stat-card";
 import type { Shortcut } from "@/components/dashboard/shortcuts";
+import { isOverdue } from "@/lib/commerce";
 import { headlineStats } from "./analytics";
-import { daysAgo, lastDays } from "./demo";
+import { daysAgo, DEMO_TODAY, lastDays } from "./demo";
+import { orderStore } from "./orders";
+import { productStore } from "./products";
+import { roleStore } from "./roles";
+import { userStore } from "./users";
+
+const countUsers = (status: string) =>
+  userStore.initial().filter((user) => user.status === status).length;
 
 export const attentionItems: AttentionItem[] = [
   {
     id: "payments",
     label: "orders with an overdue payment",
     area: "Payments",
-    value: 4,
+    value: headlineStats.overduePayments,
     severity: "error",
     href: "/orders",
     action: "Review",
@@ -103,15 +111,23 @@ export const moduleCards = [
     icon: ShoppingCartIcon,
     value: headlineStats.orders,
     valueLabel: "orders this month",
-    status: { severity: "warning" as const, text: "4 orders are waiting for payment" },
+    status: {
+      severity: "warning" as const,
+      text: `${headlineStats.overduePayments} payments are overdue`,
+    },
     trend: lastDays([1, 0, 2, 1, 3, 2, 1, 0, 2, 4, 3, 2, 3, 4]),
     trendLabel: "late per day",
-    recent: [
-      { id: "o1", title: "Northwind Traders", detail: "ORD-1042", date: daysAgo(0), ok: true },
-      { id: "o2", title: "Globex", detail: "ORD-1041", date: daysAgo(1), ok: false },
-      { id: "o3", title: "Initech", detail: "ORD-1040", date: daysAgo(2), ok: true },
-    ],
-    okLabel: "Paid",
+    recent: orderStore
+      .initial()
+      .slice(0, 3)
+      .map((order) => ({
+        id: order.id,
+        title: order.customer,
+        detail: order.id,
+        date: order.date,
+        ok: !order.cancelled && !isOverdue(order, DEMO_TODAY),
+      })),
+    okLabel: "On track",
     problemLabel: "Overdue",
     href: "/orders",
   },
@@ -189,8 +205,8 @@ export const statGroups: { title: string; icon: typeof PackageIcon; groups: Stat
     groups: [
       {
         rows: [
-          { label: "Active products", value: 48, icon: PackageIcon },
-          { label: "Low on stock", value: 6, icon: TriangleAlertIcon },
+          { label: "Products", value: productStore.initial().length, icon: PackageIcon },
+          { label: "Low on stock", value: headlineStats.lowStock, icon: TriangleAlertIcon },
           { label: "Archived", value: 0, icon: ArchiveIcon },
         ],
       },
@@ -203,11 +219,14 @@ export const statGroups: { title: string; icon: typeof PackageIcon; groups: Stat
       {
         label: "People",
         rows: [
-          { label: "Active members", value: 24, icon: UserCheckIcon },
-          { label: "Pending invites", value: 2, icon: MailIcon },
+          { label: "Active members", value: countUsers("Active"), icon: UserCheckIcon },
+          { label: "Pending invites", value: countUsers("Invited"), icon: MailIcon },
         ],
       },
-      { label: "Access", rows: [{ label: "Roles", value: 4, icon: ShieldCheckIcon }] },
+      {
+        label: "Access",
+        rows: [{ label: "Roles", value: roleStore.initial().length, icon: ShieldCheckIcon }],
+      },
     ],
   },
   {

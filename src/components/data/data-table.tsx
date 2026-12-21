@@ -55,7 +55,10 @@ function value<T extends object>(row: T, column: Column<T>) {
   return String((row as Record<string, unknown>)[column.key] ?? "—");
 }
 
-/** A table on wide screens and a stack of cards on phones, from one column list. */
+/**
+ * A table where there is room and a stack of cards where there is not, from one
+ * column list. It goes by its own width, so a sidebar or panel is accounted for.
+ */
 export function DataTable<T extends object>({
   columns,
   rows,
@@ -108,9 +111,9 @@ export function DataTable<T extends object>({
   const placeholders = Array.from({ length: skeletonRows }, (_, index) => index);
 
   return (
-    <Card className={cn("gap-0 py-0", className)} aria-busy={loading || undefined}>
-      {/* Phone: one card per row */}
-      <ul className="divide-y divide-border/50 md:hidden">
+    <Card className={cn("@container gap-0 py-0", className)} aria-busy={loading || undefined}>
+      {/* Narrow: one card per row */}
+      <ul className="divide-y divide-border/50 @2xl:hidden">
         {loading
           ? placeholders.map((index) => (
               <li key={index} className="flex flex-col gap-3 p-4">
@@ -147,7 +150,7 @@ export function DataTable<T extends object>({
             ))}
       </ul>
 
-      <div className="hidden md:block">
+      <div className="hidden @2xl:block">
         <Table>
           <caption className="sr-only">{caption}</caption>
           <TableHeader>
