@@ -70,7 +70,7 @@ export function GeneralSettings() {
             </Field>
             <FieldSet>
               <FieldLegend variant="label">Date format</FieldLegend>
-              <RadioGroup defaultValue="medium">
+              <RadioGroup aria-label="Date format" defaultValue="medium">
                 {DATE_STYLES.map((style) => (
                   <Field key={style.value} orientation="horizontal">
                     <RadioGroupItem id={`date-${style.value}`} value={style.value} />

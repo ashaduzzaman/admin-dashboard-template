@@ -43,6 +43,6 @@
   "description": "Admin panel starter: Next.js, React, Tailwind CSS and shadcn/ui",
   "license": "MIT",
   "engines": {
-    "node": ">=20.9.0"
+    "node": "^22.13.0 || >=24"
   }
 }
