@@ -19,12 +19,14 @@ import {
   navSections,
 } from "@/config/navigation";
 import { site } from "@/config/site";
+import { useNavBadges } from "@/hooks/use-nav-badges";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { UserMenu } from "./user-menu";
 
 function NavLink({ item, sub, current }: { item: NavItem; sub?: boolean; current: boolean }) {
   const { setOpenMobile } = useSidebar();
+  const badge = useNavBadges()[item.href];
   const Icon = item.icon;
   return (
     <Link
@@ -43,10 +45,10 @@ function NavLink({ item, sub, current }: { item: NavItem; sub?: boolean; current
     >
       <Icon className={cn("shrink-0", sub ? "size-4.5" : "size-5")} aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
-      {item.badge ? (
+      {badge ? (
         <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-danger px-1.5 text-xs font-semibold text-danger-foreground">
-          <span aria-hidden="true">{item.badge > 9 ? "9+" : item.badge}</span>
-          <span className="sr-only">, {item.badge} new</span>
+          <span aria-hidden="true">{badge > 9 ? "9+" : badge}</span>
+          <span className="sr-only">, {badge} waiting</span>
         </span>
       ) : null}
     </Link>

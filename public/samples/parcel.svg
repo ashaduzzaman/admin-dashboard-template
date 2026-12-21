@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="A parcel with a crushed corner">
+  <rect width="480" height="360" fill="#dfe7ea"/>
+  <rect y="262" width="480" height="98" fill="#c3d0d5"/>
+  <path d="M112 118h214l42-34H158z" fill="#d7a86e"/>
+  <path d="M112 118h214v166H112z" fill="#c48f52"/>
+  <path d="M326 118l42-34v128l-20 26 14 18-36 28z" fill="#a9763d"/>
+  <path d="M205 118h38v62l-19-12-19 12z" fill="#ead6b4"/>
+  <path d="M205 118l42-34h38l-42 34z" fill="#f3e4c8"/>
+  <path d="M348 238l-24 6 18 12-28 14" fill="none" stroke="#6d4a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="214" width="74" height="46" rx="4" fill="#fbfbfb"/>
+  <path d="M142 228h52M142 240h40M142 250h46" stroke="#7b8a90" stroke-width="4" stroke-linecap="round"/>
+</svg>

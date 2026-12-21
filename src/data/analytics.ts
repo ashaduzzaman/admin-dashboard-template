@@ -4,6 +4,8 @@ import { isOverdue, LOW_STOCK, orderStatus } from "@/lib/commerce";
 import { daysAgo, DEMO_TODAY } from "./demo";
 import { orderStore } from "./orders";
 import { productStore } from "./products";
+import { ticketState } from "@/lib/tickets";
+import { ticketStore } from "./tickets";
 
 const DAYS = 90;
 const MONTH = 30;
@@ -83,7 +85,8 @@ export const ordersByStatus = [
 export const headlineStats = {
   openOrders: PROCESSING + AWAITING_PAYMENT,
   overduePayments: orderStore.initial().filter((order) => isOverdue(order, DEMO_TODAY)).length,
-  waitingTickets: 3,
+  waitingTickets: ticketStore.initial().filter((ticket) => ticketState(ticket) === "waiting")
+    .length,
   lowStock: productStore.initial().filter((product) => product.stock < LOW_STOCK).length,
   orders,
   ordersChange: percentChange(orders, ordersIn(lastMonth)),

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="A screen showing a download error">
+  <rect width="480" height="360" fill="#dfe7ea"/>
+  <rect x="40" y="36" width="400" height="288" rx="14" fill="#fbfbfb"/>
+  <path d="M40 50a14 14 0 0 1 14-14h372a14 14 0 0 1 14 14v22H40z" fill="#c3d0d5"/>
+  <circle cx="64" cy="54" r="6" fill="#fbfbfb"/><circle cx="84" cy="54" r="6" fill="#fbfbfb"/><circle cx="104" cy="54" r="6" fill="#fbfbfb"/>
+  <path d="M72 104h150M72 128h250" stroke="#c3d0d5" stroke-width="10" stroke-linecap="round"/>
+  <rect x="72" y="156" width="336" height="92" rx="10" fill="#fdecec"/>
+  <circle cx="110" cy="202" r="18" fill="#c5303a"/>
+  <path d="M110 192v12M110 211v1" stroke="#fbfbfb" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146 190h210M146 214h150" stroke="#c5303a" stroke-width="9" stroke-linecap="round"/>
+  <rect x="72" y="270" width="120" height="30" rx="7" fill="#00829e"/>
+  <path d="M104 285h56" stroke="#fbfbfb" stroke-width="7" stroke-linecap="round"/>
+</svg>

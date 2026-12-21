@@ -19,6 +19,8 @@ export interface UploadedFile {
   name: string;
   size: number;
   type: string;
+  /** The picked file itself, for a preview. */
+  file: File;
 }
 
 interface FileUploadProps {
@@ -29,7 +31,7 @@ interface FileUploadProps {
   accept?: string;
 }
 
-// Keeps only each file's name, size and type: nothing is read or sent anywhere.
+// The picked files stay in the browser: nothing is sent anywhere.
 export function FileUpload({
   files,
   onChange,
@@ -47,6 +49,7 @@ export function FileUpload({
       name: file.name,
       size: file.size,
       type: file.type,
+      file,
     }));
     onChange([...files, ...added]);
   }

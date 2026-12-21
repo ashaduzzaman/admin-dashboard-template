@@ -6,14 +6,11 @@ import { ModuleCard } from "@/components/dashboard/module-card";
 import { ShortcutGroup } from "@/components/dashboard/shortcuts";
 import { RadialMenu } from "@/components/layout/radial-menu";
 import { quickActions } from "@/config/navigation";
-import { attentionItems, moduleCards, shortcutGroups, statGroups } from "@/data/dashboard";
+import { shortcutGroups } from "@/data/dashboard";
+import { useDashboard } from "@/hooks/use-dashboard";
 import { useNow } from "@/hooks/use-now";
 import { useSession } from "@/hooks/use-session";
 import { greetingFor } from "@/lib/greeting";
-
-const open = attentionItems.filter((item) => item.value > 0);
-const openTotal = open.reduce((sum, item) => sum + item.value, 0);
-const urgent = open.some((item) => item.severity === "error");
 
 function SectionHeading({ children }: { children: string }) {
   return (
@@ -27,6 +24,10 @@ export function DashboardView() {
   const now = useNow();
   const { user } = useSession();
   const firstName = user?.name.split(" ")[0];
+  const { attentionItems, moduleCards, statGroups } = useDashboard();
+  const open = attentionItems.filter((item) => item.value > 0);
+  const openTotal = open.reduce((sum, item) => sum + item.value, 0);
+  const urgent = open.some((item) => item.severity === "error");
 
   return (
     <div className="flex flex-col gap-6 md:pb-16">
